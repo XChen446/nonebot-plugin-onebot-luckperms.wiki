@@ -96,6 +96,19 @@ Use `/lp help` for current syntax. Common operations include users/groups, conte
 
 Deletion selects exact context sets and preserves returned node properties; no matches means no write, never an accidental clear. Remove-then-add changes and track updates are not cross-request transactions. Unknown write outcomes require inspection, not blind retry. Official unique-users output is not a complete platform identity directory.
 
+### Reverse lookup and the action log
+
+```text
+/lp find demo.ban
+/lp log
+/lp log user 123456
+/lp log search ban
+```
+
+`/lp find` scans stored nodes: subjects carrying the node directly, groups carrying it directly, and those groups' direct members — `2 + matching groups` requests, independent of how many subjects hold it. It is a storage scan, not an effective audience: multi-level inheritance, wildcards and context-scoped grants are absent, so a subject can pass `/lp check` and still never appear. Never use it as a gate.
+
+`/lp log` reads the official action log with one filter (source, user, group, track or search) and an optional page. It needs the backend's action log enabled; an empty result cannot distinguish "nothing recorded" from "not enabled".
+
 ### Official editor bridge
 
 The separately compiled **LuckPerms 5.5.15 / 5.5.93 Java extension profiles** restores `/lp editor`, `/lp user <id> editor`, `/lp group <name> editor` and `/lp applyedits <code>` using official Request, bytebin sessions and Response application. Official trust and signed realtime application are supported: confirm the current browser with `/lp trusteditor xxxx-xxxx`, then page saves pass through the same controlled apply service and return a follow-up generation. Manual codes remain supported. The unrestricted official change handler is never invoked.
