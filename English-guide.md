@@ -80,6 +80,14 @@ The permission wrapper bridges checker-child evidence back to the matcher task a
 `get_check_result()` reads only the current task's scoped diagnostic result and may return `None`.
 The diagnostic accessor is not authorization evidence.
 
+### Effective audience
+
+`find_holders` reads storage and `require()` only judges the current speaker. `effective_subjects(node_key, options)` fills the gap: it enumerates candidates with official searches - the exact key, every dotted wildcard that covers it, `*`, and every transitive descendant group of a matching group - then asks the official server about each one. Work scales with holders, not with subjects.
+
+The reported key is whatever the server matched, so a subject covered only by `a.b.*` stays distinguishable from one holding `a.b.c` outright; when the server answers true without a node the value is `None`, and the requested key is never substituted. `check_subject(subject_id, node_key, options)` exposes the single-subject check, which is how an explicit `false` node stays distinguishable from never having held the permission.
+
+Candidates do not cover regex permission nodes, and the answer is relative to `options`. Exceeding the enumeration bounds raises instead of returning a partial set.
+
 ## Chat management
 
 `/lp` exposes supported REST operations, not arbitrary console execution. Every operation checks its exact permission node through the same platform adapter; there is no local wildcard fallback.
