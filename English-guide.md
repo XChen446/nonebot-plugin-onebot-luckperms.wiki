@@ -48,7 +48,7 @@ ban = on_command("ban", permission=require("demo.ban"))
 
 `QueryOptions` uses the five official default flags. The pinned REST implementation rejects an empty flag array; disable inheritance by removing only `resolve_inheritance` while keeping the other four flags. Health uses the actual `healthy` property, and player-save outcomes retain uppercase official enum names instead of erroneous OpenAPI examples.
 
-Registration is discovery metadata only. `default=True` raises an error. Configure default grants in the official default group, optionally scoped by contexts. Old prefix/deny/glob rules are not preserved; official configured calculators decide.
+Registration records discovery metadata until `default=True` declares a default grant: startup mirrors that node into the official `default` group, which every user inherits automatically. It runs once at startup, only adds, never removes a node it did not declare, and leaves an operator's explicit `false` alone. Redeclaring the same key with a conflicting `default` is an error. Old prefix/deny/glob rules are not preserved; official configured calculators decide.
 
 `require_any` and `require_all` combine individual official results; neither implements inheritance. Empty permission lists are errors. Adding a native OR permission deliberately introduces an independent authorization path.
 
@@ -119,7 +119,7 @@ Deletion selects exact context sets and preserves returned node properties; no m
 
 ### Official editor bridge
 
-The separately compiled **LuckPerms 5.5.15 / 5.5.93 Java extension profiles** restores `/lp editor`, `/lp user <id> editor`, `/lp group <name> editor` and `/lp applyedits <code>` using official Request, bytebin sessions and Response application. Official trust and signed realtime application are supported: confirm the current browser with `/lp trusteditor xxxx-xxxx`, then page saves pass through the same controlled apply service and return a follow-up generation. Manual codes remain supported. The unrestricted official change handler is never invoked.
+The separately compiled **LuckPerms 5.5.15 / 5.5.93 Java extension profiles** restores `/lp editor`, `/lp user <id> editor`, `/lp group <name> editor` and `/lp applyedits <code>` using official Request, bytebin sessions and Response application. Official trust and signed realtime application are supported: confirm the current browser with `/lp trusteditor xxxx-xxxx`, then page saves pass through the same controlled apply service and return a follow-up generation. Manual codes remain supported, and `--force` reopens exactly one gap: a session this side closed (for example the browser tab went away) that never produced an apply attempt. The bridge still decides — its baseline snapshot, session binding and holder scope checks all apply — so it is not a promise of success, and it never reopens an uncertain or already completed write. The unrestricted official change handler is never invoked.
 
 In external mode, install a matching extension using the [Java bridge guide](https://github.com/XChen446/nonebot-plugin-onebot-luckperms/tree/master/java-editor-bridge). Connection settings and credential requirements are documented in the [configuration example](https://github.com/XChen446/nonebot-plugin-onebot-luckperms/blob/master/.env.example). Managed mode installs the bridge and generates its connection settings automatically. Ordinary REST operations work without the editor bridge in external mode.
 
